@@ -13,6 +13,7 @@ namespace NeerajraiInfra.Models
         #region Properties
       
         public string Subject { get; set; }
+        public string Date { get; set; }
         public string Body { get; set; }
         public string Mobile { get; set; }
         public string Email { get; set; }
@@ -1025,6 +1026,23 @@ namespace NeerajraiInfra.Models
             DataSet ds = Connection.ExecuteQuery("UpdateSponsorName", para);
             return ds;
         }
+        public DataSet UpgradeLevel()
+        {
+            SqlParameter[] para =
+            {
+                new SqlParameter("@Date",Date),
+                new SqlParameter("@Updatedby",UpdatedBy)
+
+            };
+            DataSet ds = Connection.ExecuteQuery("UpdateDesignationManual", para);
+            return ds;
+        }
+
+
+
+
+
+
     }
 }
 

@@ -38,7 +38,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <IntermediateOutputPath>C:\Users\DELL\AppData\Local\Temp\vsFF1B.tmp\Debug\</IntermediateOutputPath>
+    <IntermediateOutputPath>C:\Users\tanis\AppData\Local\Temp\vs7E21.tmp\Debug\</IntermediateOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>full</DebugType>
@@ -47,7 +47,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <IntermediateOutputPath>C:\Users\DELL\AppData\Local\Temp\vsFF1B.tmp\Release\</IntermediateOutputPath>
+    <IntermediateOutputPath>C:\Users\tanis\AppData\Local\Temp\vs7E21.tmp\Release\</IntermediateOutputPath>
     <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
@@ -7726,6 +7726,7 @@
     <Content Include="Views\AssociateDashboard\NRIPayoutDetails.cshtml" />
     <Content Include="Views\AssociateDashboard\ClosingWiseNRIPayoutDetails.cshtml" />
     <Content Include="Views\Website\NRIROICalculate.cshtml" />
+    <Content Include="Views\Master\UpgradeLevel.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

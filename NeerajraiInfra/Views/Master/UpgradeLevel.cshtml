@@ -1,0 +1,112 @@
+﻿.@model NeerajraiInfra.Models.Master
+
+@{
+    ViewBag.Title = "UpgradeLevel";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ui-menu .ui-menu-item {
+        margin: 0;
+        cursor: pointer;
+        list-style-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
+        padding: 10px;
+    }
+</style>
+
+
+@using (Html.BeginForm("UpgradeLevel", "Master", FormMethod.Post, new { @id = "form1", enctype = "multipart/form-data",@autocomplete="Off" }))
+
+{
+    <section class="section">
+        <ul class="breadcrumb breadcrumb-style ">
+            <li class="breadcrumb-item">
+                <a href="#">
+                    <i data-feather="home"></i>
+                </a>
+            </li>
+            <li class="breadcrumb-item">Master</li>
+            <li class="breadcrumb-item">Upgrade Level</li>
+        </ul>
+    </section>
+    <div class="section-body">
+        <div class="col-12 col-md-12 col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Upgrade Level</h4>
+                    <p style="color: red">
+                        @TempData["UpgradeLevel"]
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    Date <span style="color: red">*</span>
+                                    @Html.TextBoxFor(m => m.Date, new { @class = "form-control", @Placeholder = "Date", @readonly = "readonly" })
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <input class="btn btn-success" type="submit" onclick="return validateform();" value="Update" id="btnSave" name="btnSave" />
+                            </div>
+                            <div class="form-group">
+                                <input type="hidden" id="UserType" value="@Session["UserType"]" />
+                                <input type="hidden" id="UserTypeName" value="@Session["UserTypeName"]" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+
+<script src="~/WebsiteCss/js/jquery.js"></script>
+<script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+<link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.12.0/themes/smoothness/jquery-ui.css">
+
+<style>
+    .errortext {
+        border: 1px solid red !important;
+        background-color: #fff0f0 !important;
+    }
+</style>
+
+<script>
+    function validateform() {
+        debugger;
+        $("#divload").css({ 'display': '' });
+        $(".errortext").removeClass("errortext");
+
+        if ($('#Date').val() == '') {
+            $("#Date").addClass('errortext');
+            $('#Date').focus();
+            $("#divload").css({ 'display': 'none' });
+            return false;
+        }
+
+        $("#divload").css({ 'display': '' });
+
+        return true;
+    }
+
+    $('#Date').datepicker({
+        dateFormat: 'dd/mm/yy',
+        maxDate: 0,
+        changeYear: false,
+        changeMonth: false
+    });
+</script>
+
+
+
+
+
+
+
+
+
+

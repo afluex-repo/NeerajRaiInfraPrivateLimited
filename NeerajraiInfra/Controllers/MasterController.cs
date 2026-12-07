@@ -623,8 +623,7 @@ namespace NeerajraiInfra.Controllers
             return Json(obj, JsonRequestBehavior.AllowGet);
         }
         #endregion
-
-
+        
         #region SiteMaster
 
         public ActionResult SiteMaster(string SiteID)
@@ -2771,6 +2770,50 @@ namespace NeerajraiInfra.Controllers
 
             return RedirectToAction("UpdateSponsor","Master");
         }
+
+        #region Upgrage Level
+
+        public ActionResult UpgradeLevel()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ActionName("UpgradeLevel")]
+        [OnAction(ButtonName = "btnSave")]
+        public ActionResult UpgradeLevel(Master model)
+        {
+            try
+            {
+                model.UpdatedBy = Session["Pk_AdminId"].ToString();
+                DataSet ds = model.UpgradeLevel();
+
+                if (ds != null && ds.Tables[0].Rows.Count > 0)
+                {
+                    if (ds.Tables[0].Rows[0][0].ToString() == "1")
+                    {
+                        TempData["UpgradeLevel"] = "Level updated successfully";
+                    }
+                    else if (ds.Tables[0].Rows[0][0].ToString() == "0")
+                    {
+                        TempData["UpgradeLevel"] = ds.Tables[0].Rows[0][0].ToString();
+                    }
+                }
+                else
+                {
+                    TempData["UpgradeLevel"] = ds.Tables[0].Rows[0]["ErrorMessage"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["UpgradeLevel"] = ex.Message;
+            }
+
+
+            return RedirectToAction("UpgradeLevel", "Master");
+        }
+
+        #endregion
 
     }
 }
